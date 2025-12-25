@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "AI SQL Firewall",
+  "version": "1.0",
+  "description": "Blocks malicious SQL payloads using AI",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

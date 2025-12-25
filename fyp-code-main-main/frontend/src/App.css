@@ -1,0 +1,715 @@
+/* ===== Base ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.navbar h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #93c5fd;
+}
+
+/* ===== App Container ===== */
+.App {
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ===== Header ===== */
+.header {
+  margin: 2rem auto;
+  max-width: 700px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.header p {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* ===== Layout ===== */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: stretch;
+  margin-left: 450px;
+}
+
+/* ===== Card Forms ===== */
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Inputs ===== */
+input, textarea {
+  width: 90%;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.6);
+}
+
+/* ===== Buttons ===== */
+.primary-btn, .reset-btn {
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59,130,246,0.4);
+}
+
+.reset-btn {
+  background: rgba(255,255,255,0.2);
+  margin-left: 10px;
+  color: #e2e8f0;
+  margin-top: 2rem;
+  border: 1px solid rgba(255,255,255,0.3);
+  
+}
+
+.reset-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ===== Loader ===== */
+.loader {
+  margin: 2rem auto;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #6366f1;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Result Card ===== */
+.result-card {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.result-card.safe {
+  border-left: 8px solid #22c55e;
+  color: #22c55e;
+}
+
+.result-card.danger {
+  border-left: 8px solid #ef4444;
+  color: #ef4444;
+}
+
+.result-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.result-card p {
+  font-size: 1.1rem;
+}
+
+/* ===== Gmail Section ===== */
+.gmail-section {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.gmail-section h3 {
+  color: #93c5fd;
+  margin-bottom: 1rem;
+}
+
+.email-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.email-list li {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.email-list li:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.email-list li.phish {
+  border-left: 6px solid #ef4444;
+  color: #ef4444;
+}
+
+.email-list li.legit {
+  border-left: 6px solid #22c55e;
+  color: #22c55e;
+}
+
+/* ===== Footer ===== */
+.footer {
+  margin-top: 3rem;
+  opacity: 0.7;
+  font-size: 0.9rem;
+
+  
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+.grid-container1{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: stretch;
+  margin-bottom: 30px;
+  margin-top: 20px;
+
+
+
+}
+
+
+
+
+
+.result-card {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 700px;
+  text-align: center;
+  border-radius: 12px;
+  font-size: 1.2em;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.result-card.danger {
+  background: #ffeaea;
+  color: #c20000;
+}
+
+.result-card.safe {
+  background: #eaffea;
+  color: #007f00;
+}
+
+.gmail-section {
+  margin-top: 10px;
+}
+
+.email-list {
+  list-style: none;
+  padding: 0;
+}
+
+.email-list li {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.email-list li.phish {
+  border-left: 6px solid #c20000;
+}
+
+.email-list li.legit {
+  border-left: 6px solid #007f00;
+}
+
+
+/* ===== Threat Intelligence Feed ===== */
+.threat-feed {
+  margin-top: 20px;
+  padding: 15px;
+  border-left: 5px solid #007bff;
+}
+
+.threat-list {
+  list-style: none;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-left: 0;
+}
+
+.threat-item {
+  padding: 8px;
+  margin-bottom: 6px;
+  background: #f7f7f7;
+  border-radius: 5px;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+
+/* ===== Intro Section ===== */
+.intro-section {
+  text-align: center;
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 20px;
+  margin: 20px auto;
+  width: 90%;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+
+}
+
+.intro-section h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  
+}
+
+.intro-section p {
+  font-size: 16px;
+ 
+  max-width: 700px;
+  margin: 8px auto;
+  line-height: 1.5;
+}
+
+/* ===== Logout Button ===== */
+.logout-btn {
+  margin-top: 20px;
+  background: #ff4d4d;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: large;
+  transition: 0.2s;
+}
+
+.logout-btn:hover {
+  background: #d93636;
+}
+
+/* ===== Stats Strip ===== */
+.stats-strip {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px auto;
+  width: 90%;
+  flex-wrap: wrap;
+}
+
+
+
+.info-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.9),
+    rgba(30, 41, 59, 0.85)
+  );
+  padding: 20px;
+  border-radius: 22px;
+  margin: 20px auto;
+  width: 40vw;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover lift + glow */
+.info-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(56, 189, 248, 0.25);
+}
+
+/* Animated accent line */
+.info-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  animation: slideGlow 3s linear infinite;
+}
+
+@keyframes slideGlow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Title animation */
+.info-title {
+  margin-bottom: 12px;
+  color: #38bdf8;
+  animation: pulseIcon 2.5s infinite;
+}
+
+@keyframes pulseIcon {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* List reveal animation */
+.info-card ul {
+  padding-left: 18px;
+}
+
+.info-card li {
+  list-style: none;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #e5e7eb;
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: fadeInLeft 0.6s ease forwards;
+}
+
+/* Staggered effect */
+.info-card li:nth-child(1) { animation-delay: 0.2s; }
+.info-card li:nth-child(2) { animation-delay: 0.4s; }
+.info-card li:nth-child(3) { animation-delay: 0.6s; }
+.info-card li:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+
+
+.faq-container {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+  color: #fff;
+
+}
+
+.faq-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.faq-item {
+  background: #2d2d2d;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: #2d2d2d;
+  border: none;
+  padding: 20px;
+  font-size: 18px;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  background: #3a3a3a;
+}
+
+.faq-icon {
+  font-size: 30px;
+  transition: transform 0.3s ease;
+}
+
+.faq-icon.open {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 20px;
+  background: #1f1f1f;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.typing-title span {
+  border-right: 2px solid #fff;
+  padding-right: 5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { border-color: transparent; }
+  50% { border-color: white; }
+  100% { border-color: transparent; }
+}
+
+
+.chatbot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  font-size: 14px;
+  z-index: 999;
+}
+
+.chat-header {
+  background: #111;
+  color: #fff;
+  font-weight: bolder;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+}
+
+.chat-body {
+  background: #1f1f1f;
+  border-radius: 0 0 8px 8px;
+}
+
+.chat-messages {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.msg {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.msg.bot {
+  background: #333;
+}
+
+.msg.user {
+  background: #007bff;
+  color: #fff;
+  text-align: right;
+}
+
+.chat-input {
+  display: flex;
+  padding: 8px;
+  gap: 6px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 6px;
+}
+
+.chatbot button{
+  background-color: #007bff;
+  border: none;
+  padding: 2px 4x;
+  border-radius: 16px;
+  color: white;
+  margin-bottom: 15px;
+  
+
+
+}
+
+/* ===== Threat Feed Container ===== */
+.threat-feed {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  border-left: 4px solid #ef4444;
+  padding: 15px;
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Remove default list style */
+.threat-feed ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Each threat item as a card */
+.threat {
+  display: flex;
+  flex-direction: row-reverse; /* flips order */
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* Hover effect */
+.threat:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(3px);
+}
+
+/* Dot indicator */
+.threat .dot {
+  margin-left: 1px; /* swap from margin-right */
+  margin-right: 0;
+}
+
+/* High severity */
+.threat.high .dot {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+/* Medium severity */
+.threat.medium .dot {
+  background: #facc15;
+  box-shadow: 0 0 8px #facc15;
+}
+
+/* Low severity */
+.threat.low .dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* Threat content text */
+.threat .content {
+  flex: 1;
+  color: #f1f5f9;
+  word-break: break-word;
+}
+
+/* Timestamp on the right */
+.issue-card {
+  background: rgba(255,255,255,0.05);
+  padding: 16px;
+  border-radius: 10px;
+  width: 30vw;
+}
+
+.issue-card textarea {
+  width: 60%;
+  min-height: 80px;
+  margin-bottom: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
